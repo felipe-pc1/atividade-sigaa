@@ -21,7 +21,7 @@ $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 clean:
-    rm -f $(TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
+	rm -f $(TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
 
 .PHONY: all clean
 

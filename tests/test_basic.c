@@ -109,7 +109,7 @@ int main(void) {
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
     testaMetricas("insertion", "{1, 2, 3, 4, 5} (n=20)", insertionSort, base, 5, 10, 2);
     testaAlgoritmo("insertion", insertionSort);
-
+    /* só pro commit ir */
     if (falhas > 0) {
         printf("\n%d teste(s) falharam\n", falhas);
         return 1;               /* código de saída != 0: o make test também falha */

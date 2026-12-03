@@ -16,7 +16,7 @@ Implementação e análise experimental de seis algoritmos de ordenação (Bubbl
 ## Documentação
 - [Análise experimental](docs/analise.md) · [Cobertura](docs/cobertura.md)
 - [Profiling](docs/perfil.md) · [cppcheck](docs/cppcheck.md) · [Uso de IA](docs/uso-ia.md)
-- Vídeo: <link do YouTube>
+- Vídeo: [<link do YouTube>](https://youtu.be/ZmJygt9vavE)
 
 ## Warnings
 (Se algum warning de -Wall -Wextra não pôde ser corrigido, justifique aqui.)

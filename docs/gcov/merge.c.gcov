@@ -1,0 +1,55 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    0:Graph:src/avancados/merge.gcno
+        -:    0:Data:src/avancados/merge.gcda
+        -:    0:Runs:1
+        -:    1:#include <stdio.h>
+        -:    2:#include <stdlib.h>
+        -:    3:#include "../algoritmos.h"
+        -:    4:
+    #####:    5:static void intercala(int v[], int aux[], int esq, int meio, int dir, Metricas *m) {
+    #####:    6:    for (int k = esq; k <= dir; k++) {
+    #####:    7:        aux[k] = v[k];
+    #####:    8:    }
+        -:    9:
+    #####:   10:    int i = esq, j = meio + 1, k = esq;
+    #####:   11:    while (i <= meio && j <= dir) {
+    #####:   12:        m->comparacoes++;
+    #####:   13:        if (aux[i] <= aux[j]) { 
+    #####:   14:            v[k++] = aux[i++];
+    #####:   15:        } else {
+    #####:   16:            v[k++] = aux[j++];
+        -:   17:        }
+    #####:   18:        m->trocas++;
+        -:   19:    }
+    #####:   20:    while (i <= meio) {
+    #####:   21:        v[k++] = aux[i++];
+    #####:   22:        m->trocas++;
+        -:   23:    }
+    #####:   24:    while (j <= dir) {
+    #####:   25:        v[k++] = aux[j++];
+    #####:   26:        m->trocas++;
+        -:   27:    }
+    #####:   28:}
+        -:   29:
+    #####:   30:static void mergeSortRec(int v[], int aux[], int esq, int dir, Metricas *m) {
+    #####:   31:    if (esq >= dir) {
+    #####:   32:        return;
+        -:   33:    }
+    #####:   34:    int meio = esq + (dir - esq) / 2; 
+    #####:   35:    mergeSortRec(v, aux, esq, meio, m);
+    #####:   36:    mergeSortRec(v, aux, meio + 1, dir, m);
+    #####:   37:    intercala(v, aux, esq, meio, dir, m);
+    #####:   38:}
+        -:   39:
+    #####:   40:void mergeSort(int v[], int n, Metricas *m) {
+    #####:   41:    if (n < 2) {
+    #####:   42:        return; 
+        -:   43:    }
+    #####:   44:    int *aux = malloc((size_t)n * sizeof(int));
+    #####:   45:    if (aux == NULL) {
+    #####:   46:        fprintf(stderr, "mergeSort: falha ao alocar %d inteiros\n", n);
+    #####:   47:        return; 
+        -:   48:    }
+    #####:   49:    mergeSortRec(v, aux, 0, n - 1, m);
+    #####:   50:    free(aux);
+    #####:   51:}

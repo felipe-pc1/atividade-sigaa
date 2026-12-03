@@ -1,0 +1,25 @@
+        -:    0:Source:src/basicos/selection.c
+        -:    0:Graph:src/basicos/selection.gcno
+        -:    0:Data:src/basicos/selection.gcda
+        -:    0:Runs:1
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       14:    3:void selectionSort(int v[], int n, Metricas *m) {
+    30044:    4:    for (int i = 0; i < n - 1; i++) {
+    30030:    5:        int indiceMenor = i;
+150015119:    6:        for (int j = i + 1; j < n; j++) {
+149985089:    7:            m->comparacoes++;
+149985089:    8:            if (v[j] < v[indiceMenor]) {
+ 25074041:    9:                indiceMenor = j;
+ 25074041:   10:            }
+149985089:   11:        }
+    30030:   12:        if (indiceMenor != i) {
+    15006:   13:            int tmp = v[i];
+    15006:   14:            v[i] = v[indiceMenor];
+    15006:   15:            v[indiceMenor] = tmp;
+    15006:   16:            m->trocas++;
+    15006:   17:        }
+    30030:   18:    }
+       14:   19:}
+        -:   20:
+        -:   21:void selectionSort(int v[], int n, Metricas *m);

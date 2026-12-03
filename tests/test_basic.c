@@ -107,7 +107,7 @@ int main(void) {
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
     testaAlgoritmo("selection", selectionSort);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
-    testaMetricas("insertion", "{1, 2, 3, 4, 5} (n=20)", insertionSort, base, 5, 10, 2);
+    testaMetricas("insertion", "{5,1,4,2,8}", insertionSort, base, 5, 7, 4);
     testaAlgoritmo("insertion", insertionSort);
     /* só pro commit ir */
     if (falhas > 0) {

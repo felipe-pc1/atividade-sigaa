@@ -1,0 +1,59 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    0:Graph:src/avancados/quick.gcno
+        -:    0:Data:src/avancados/quick.gcda
+        -:    0:Runs:1
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    #####:    3:static void quickSortRec(int v[], int esq, int dir, Metricas *m) {
+    #####:    4:    while (esq < dir) {
+    #####:    5:        int pivo = v[esq + (dir - esq) / 2]; 
+    #####:    6:        int i = esq;
+    #####:    7:        int j = dir;
+        -:    8:
+    #####:    9:        while (i <= j) {
+        -:   10:            
+    #####:   11:            for (;;) {
+    #####:   12:                m->comparacoes++;
+    #####:   13:                if (v[i] >= pivo) {
+    #####:   14:                    break;
+        -:   15:                }
+    #####:   16:                i++;
+        -:   17:            }
+        -:   18:            
+    #####:   19:            for (;;) {
+    #####:   20:                m->comparacoes++;
+    #####:   21:                if (v[j] <= pivo) {
+    #####:   22:                    break;
+        -:   23:                }
+    #####:   24:                j--;
+        -:   25:            }
+    #####:   26:            if (i <= j) {
+    #####:   27:                if (i < j) {
+    #####:   28:                    int tmp = v[i];
+    #####:   29:                    v[i] = v[j];
+    #####:   30:                    v[j] = tmp;
+    #####:   31:                    m->trocas++;
+    #####:   32:                }
+    #####:   33:                i++;
+    #####:   34:                j--;
+    #####:   35:            }
+        -:   36:        }
+        -:   37:        
+    #####:   38:        if (j - esq < dir - i) {
+    #####:   39:            quickSortRec(v, esq, j, m);
+    #####:   40:            esq = i;
+    #####:   41:        } else {
+    #####:   42:            quickSortRec(v, i, dir, m);
+    #####:   43:            dir = j;
+        -:   44:        }
+        -:   45:    }
+    #####:   46:}
+        -:   47:
+    #####:   48:void quickSort(int v[], int n, Metricas *m) {
+    #####:   49:    if (n < 2) {
+    #####:   50:        return;
+        -:   51:    }
+    #####:   52:    quickSortRec(v, 0, n - 1, m);
+    #####:   53:}
+        -:   54:
+        -:   55:

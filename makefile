@@ -27,10 +27,10 @@ $(TEST_TARGET): $(TEST_OBJS)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
-    ./$(TEST_TARGET)
+	./$(TEST_TARGET)
 
 clean:
-    rm -f $(TARGET) $(TEST_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
+	rm -f $(TARGET) $(TEST_TARGET) $(ALL_OBJS) $(ALL_OBJS:.o=.d)
 
 .PHONY: all test clean
 

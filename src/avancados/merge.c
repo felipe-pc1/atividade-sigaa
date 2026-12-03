@@ -1,18 +1,39 @@
 #include "../algoritmos.h"
 
 void mergeSort(int v[], int n, Metricas *m) {
-    (void)v; (void)n; (void)m;  /* TODO */
+    if (n < 2) {
+        return; /* nada a ordenar: tratado ANTES de alocar */
+    }
+    int *aux = malloc((size_t)n * sizeof(int));
+    if (aux == NULL) {
+        fprintf(stderr, "mergeSort: falha ao alocar %d inteiros\n", n);
+        return; /* vetor fica inalterado; o chamador detecta pela verificacao */
+    }
+    mergeSortRec(v, aux, 0, n - 1, m);
+    free(aux);
 }
-mergeSort(v, n, m):            // função pública
-    se n < 2 → retorna         // nada a ordenar (e evita malloc(0))
-    aux = malloc(n * sizeof(int))
-    se aux == NULL → trate o erro e retorne
-    ordena(v, aux, 0, n-1, m)  // função static, recursiva
-    free(aux)
 
-ordena(v, aux, esq, dir, m):
-    se esq >= dir → retorna
-    meio = esq + (dir - esq) / 2
-    ordena(v, aux, esq, meio, m)
-    ordena(v, aux, meio+1, dir, m)
-    intercala(v, aux, esq, meio, dir, m)
+static void intercala(int v[], int aux[], int esq, int meio, int dir, Metricas *m) {
+    for (int k = esq; k <= dir; k++) {
+        aux[k] = v[k];
+    }
+
+    int i = esq, j = meio + 1, k = esq;
+    while (i <= meio && j <= dir) {
+        m->comparacoes++;
+        if (aux[i] <= aux[j]) { /* <= mantem a estabilidade */
+            v[k++] = aux[i++];
+        } else {
+            v[k++] = aux[j++];
+        }
+        m->trocas++;
+    }
+    while (i <= meio) {
+        v[k++] = aux[i++];
+        m->trocas++;
+    }
+    while (j <= dir) {
+        v[k++] = aux[j++];
+        m->trocas++;
+    }
+}

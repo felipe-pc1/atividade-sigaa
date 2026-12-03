@@ -10,5 +10,3 @@ quais funções dominam o tempo? bubbleSort, selectionSort e insertionSort respo
 isso bate com a teoria? Sim. Os contadores batem quase exatamente com as fórmulas.
 
 por que o gprof não "enxerga" bem o Quick Sort com n = 50.000? O gprof mede tempo por amostragem do contador de programa. O gprof conta as chamadas de forma exata (via mcount), mas o tempo por função é só estatístico.
-
-TOTAL: 30.57% (48 de 157 linhas)
